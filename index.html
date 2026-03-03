@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Valoración Física</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contenedor {
+            background: white;
+            width: 900px;
+            padding: 30px;
+            margin: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #d35400;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        textarea, input {
+            width: 95%;
+            padding: 6px;
+        }
+
+        textarea {
+            height: 60px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #d35400;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            button:disabled {
+                background: gray;
+            }
+
+        #mensaje {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        function prepararEnvio() {
+
+            const boton = document.getElementById("btnEnviar");
+            boton.disabled = true;
+            boton.innerText = "Guardando...";
+
+            const filas = document.querySelectorAll("#tabla tbody tr");
+            const pruebas = [];
+
+            filas.forEach(fila => {
+                pruebas.push({
+                    prueba: fila.cells[0].innerText,
+                    componentes: fila.cells[1].querySelector("textarea").value,
+                    intento1: fila.cells[2].querySelector("textarea").value,
+                    intento2: fila.cells[3].querySelector("textarea").value,
+                    observaciones: fila.cells[4].querySelector("textarea").value
+                });
+            });
+
+            document.getElementById("pruebasInput").value = JSON.stringify(pruebas);
+
+            document.getElementById("mensaje").innerText =
+                "Registro guardado correctamente ";
+
+            setTimeout(() => {
+                document.getElementById("formulario").reset();
+                boton.disabled = false;
+                boton.innerText = "Guardar registro";
+            }, 1500);
+
+            return true;
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Registro de resultados de la valoración de la capacidad física</h2>
+
+        <form id="formulario"
+              action="https://script.google.com/macros/s/AKfycbzSZFzQoPiNBASvFqTqea9lmowRloPQPuri__THOkAGCOodgehZI4gaZQkvzpU_Zlu4Lw/exec"
+              method="POST"
+              target="oculto"
+              onsubmit="return prepararEnvio();">
+
+            <table id="tabla">
+                <thead>
+                    <tr>
+                        <th>Prueba</th>
+                        <th>Componentes</th>
+                        <th>Intento 1</th>
+                        <th>Intento 2</th>
+                        <th>Observaciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>Levantarse de la silla ( # en 30 seg)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea placeholder="N/A si no aplica"></textarea></td>
+                        <td><textarea></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td>Flexión de brazo (# en 30 seg)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea placeholder="N/A si no aplica"></textarea></td>
+                        <td><textarea></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td>Marcha de 2 minutos (# de pasos rodilla derecha)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea placeholder="N/A si no aplica"></textarea></td>
+                        <td><textarea></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td>Sentarse y estirarse (+/- cm)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td>Rascarse la espalda (+/- cm)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea placeholder="Anotar qué pierna se utilizó"></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td>Levantarse y andar (# de seg)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea placeholder="Anotar qué pierna se utilizó"></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td>Caminata de 6 minutos (# de metros)</td>
+                        <td><textarea></textarea></td>
+                        <td><textarea></textarea></td>
+                        <td><textarea placeholder="N/A si no aplica"></textarea></td>
+                        <td><textarea></textarea></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <br>
+
+            <label><b>Percepción subjetiva de esfuerzo OMNI-GSE:</b></label>
+            <input type="text" name="esfuerzo" required>
+
+            <br><br>
+
+            <label><b>Nombre:</b></label>
+            <input type="text" name="nombre" required>
+
+            <input type="hidden" id="pruebasInput" name="pruebas">
+
+            <button type="submit" id="btnEnviar">Guardar registro</button>
+
+            <div id="mensaje"></div>
+
+            <iframe name="oculto" style="display:none;"></iframe>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
